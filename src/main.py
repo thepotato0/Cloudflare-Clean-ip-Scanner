@@ -18,16 +18,17 @@ DEFAULT_COUNT = 20
 DEFAULT_PINGS = 1
 DEFAULT_CONCURRENCY = 20
 
-try:
-    def fetch_cf_ranges(url, timeout=10):
-        """Download a newline-separated list of CIDR ranges from a Cloudflare URL."""
+
+def fetch_cf_ranges(url, timeout=10):
+    """Download a newline-separated list of CIDR ranges from a Cloudflare URL."""
+    try:
         req = urllib.request.Request(url, headers={"User-Agent": "cf-tcping/1.0"})
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             text = resp.read().decode("utf-8")
         return [line.strip() for line in text.splitlines() if line.strip()]
-except Exception as e:
-    print(f"Error fetching Cloudflare ranges: {e}", file=sys.stderr)
-    sys.exit(1)
+    except Exception as e:
+        print(f"Error fetching Cloudflare ranges: {e}", file=sys.stderr)
+        sys.exit(1)
 
 
 def load_cidr_file(path):
